@@ -20,4 +20,9 @@ public class OrderController {
         return ResponseEntity.ok(orderService.callAuthService());
     }
 
+    @GetMapping("/test")
+    public ResponseEntity<String> test() {
+        return ResponseEntity.ok(orderService.test());
+    }
+
 }

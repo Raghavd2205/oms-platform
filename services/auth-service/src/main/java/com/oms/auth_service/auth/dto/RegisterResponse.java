@@ -9,5 +9,5 @@ import lombok.*;
 @Builder
 public class RegisterResponse {
 
-    private String message;
+    private Long id;
 }

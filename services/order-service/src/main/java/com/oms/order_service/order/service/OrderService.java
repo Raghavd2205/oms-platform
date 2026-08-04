@@ -15,4 +15,7 @@ public class OrderService {
     public String callAuthService() {
         return authClient.getHello();
     }
+    public String test() {
+        return "Test";
+    }
 }
