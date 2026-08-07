@@ -1,14 +1,15 @@
 package com.oms.product_service.product.controller;
 
-import com.oms.product_service.common.exception.auth.UnauthorizedException;
+import ch.qos.logback.core.net.SyslogOutputStream;
+import com.oms.product_service.common.exception.product.UnauthorizedException;
 import com.oms.product_service.common.response.ApiResponse;
 import com.oms.product_service.product.Dto.CreateProductRequest;
 import com.oms.product_service.product.Dto.ProductResponse;
+import com.oms.product_service.product.Dto.StockRequest;
 import com.oms.product_service.product.service.ProductService;
 import com.oms.product_service.security.AuthenticatedUser;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
-import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -34,9 +35,23 @@ public class ProductController {
         }
         return ApiResponse.created("Added Successfully",ResponseEntity.ok(productService.createProduct(request)));
     }
-    @GetMapping("/{searchValue}")
-    public ApiResponse<ResponseEntity<List<ProductResponse>>> SearchProducts(@PathVariable String searchValue){
+    @GetMapping
+    public ApiResponse<ResponseEntity<List<ProductResponse>>> SearchProducts(@RequestParam String searchValue){
         return ApiResponse.created("List of Product Successfully",ResponseEntity.ok(productService.viewProducts(searchValue)));
     }
-//    ApiResponse<ResponseEntity<ProductResponse>>
+    @GetMapping("/{ProductId}")
+    public ResponseEntity<ApiResponse<ProductResponse>> getProductById(@PathVariable Long ProductId){
+        System.out.println("comming");
+        return ResponseEntity.ok(ApiResponse.created("Product fetched successfully !!",productService.getProductById(ProductId)));
+    }
+    @PostMapping("/reducestock/{productId}")
+    public ResponseEntity<ApiResponse<Void>> reduceStock(@PathVariable Long productId, @Valid @RequestBody StockRequest request){
+        productService.reduceStock(request,productId);
+        return ResponseEntity.ok(ApiResponse.success("Product Stock reduced successfully !!"));
+    }
+    @PostMapping("/increasestock/{productId}")
+    public ResponseEntity<ApiResponse<Void>> increasestock(@PathVariable Long productId, @Valid @RequestBody StockRequest request){
+        productService.increaseStock(request,productId);
+        return ResponseEntity.ok(ApiResponse.success("Product Stock increased successfully !!"));
+    }
 }

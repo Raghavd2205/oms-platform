@@ -32,10 +32,8 @@ public class Product {
     private Integer stock;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
     private ProductCategory category;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
     private ProductStatus status;
 }

@@ -1,6 +1,6 @@
-package com.oms.product_service.common.exception.auth;
+package com.oms.order_service.common.exception.product;
 
-import com.oms.product_service.common.exception.BusinessException;
+import com.oms.order_service.common.exception.BusinessException;
 import org.springframework.http.HttpStatus;
 
 public class EmailAlreadyExistsException extends BusinessException {
